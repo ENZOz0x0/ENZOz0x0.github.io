@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enzo Zhang, data portfolio</title>
+<meta name="description" content="Enzo Zhang, QMSS student at Columbia University with internships in fintech data analytics and bank credit risk. Projects in SQL, Python, APIs and data checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef1f4;
+    --surface: #ffffff;
+    --ink: #1b2733;
+    --muted: #586878;
+    --rule: #c9d2db;
+    --accent: #2a63ad;
+    --accent-soft: #dce7f5;
+    --measure: 68ch;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121820;
+      --surface: #19212b;
+      --ink: #e3e8ee;
+      --muted: #9aa8b6;
+      --rule: #2e3a47;
+      --accent: #84b2ec;
+      --accent-soft: #1f3248;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.86em; }
+
+  .wrap { width: min(67rem, 100% - 2rem); margin-inline: auto; }
+  @media (min-width: 48rem) { .wrap { width: min(67rem, 100% - 5rem); } }
+
+
+  /* Header */
+  header.hero { padding-block: 4.5rem 3rem; }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(3rem, 11vw, 7.5rem);
+    font-weight: 700;
+    font-stretch: 75%;
+    font-variation-settings: "wdth" 75;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+  }
+  .hero .lede {
+    max-width: 34ch;
+    margin: 1.5rem 0 0;
+    font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+    line-height: 1.3;
+  }
+  .hero .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+
+  /* Sections */
+  main > section { padding-block: 3rem; border-top: 1px solid var(--rule); }
+  h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 650;
+    font-variation-settings: "wdth" 85;
+    letter-spacing: 0;
+  }
+  p { margin: 0 0 1rem; max-width: var(--measure); }
+  .muted { color: var(--muted); }
+
+  .about { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .about { grid-template-columns: 1.4fr 1fr; gap: 4rem; } }
+  .toolkit dl { margin: 0; display: grid; gap: 0.9rem; }
+  .toolkit dt { font-weight: 650; }
+  .toolkit dd { margin: 0.1rem 0 0; color: var(--muted); }
+
+  /* Project table */
+  .table { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.6fr) minmax(0, 2.5fr) 1.5rem;
+    gap: 1.5rem;
+    padding: 1rem 1.25rem;
+    align-items: baseline;
+  }
+  .thead { color: var(--muted); font-size: 0.9rem; font-weight: 600; border-bottom: 1px solid var(--rule); padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  details + details { border-top: 1px solid var(--rule); }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: var(--accent-soft); }
+  details[open] > summary { background: var(--accent-soft); }
+  .p-name { font-weight: 650; font-size: 1.1rem; line-height: 1.3; }
+  .p-data { color: var(--muted); font-size: 0.95rem; }
+  .p-result { font-size: 0.98rem; }
+  .p-result strong { font-weight: 650; }
+  .toggle { position: relative; width: 1rem; height: 1rem; align-self: center; justify-self: end; }
+  .toggle::before, .toggle::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%;
+    height: 2px; margin-top: -1px; background: var(--accent);
+    transition: transform 0.2s ease;
+  }
+  .toggle::after { transform: rotate(90deg); }
+  details[open] .toggle::after { transform: rotate(0deg); }
+
+  .detail { padding: 0.5rem 1.25rem 1.75rem; display: grid; gap: 1.25rem 2.5rem; }
+  @media (min-width: 56rem) { .detail { grid-template-columns: 1fr 1fr; padding-left: 1.25rem; } }
+  .detail h3 { margin: 0 0 0.35rem; font-size: 0.95rem; font-weight: 650; color: var(--muted); }
+  .detail p, .detail ul { font-size: 0.98rem; margin: 0; }
+  .detail ul { padding-left: 1.1rem; }
+  .detail li + li { margin-top: 0.3rem; }
+  .tools { grid-column: 1 / -1; color: var(--muted); font-size: 0.92rem; }
+
+  @media (max-width: 47.99rem) {
+    .thead { display: none; }
+    .cols { grid-template-columns: minmax(0, 1fr) 1.5rem; gap: 0.35rem 1rem; }
+    .p-name { grid-column: 1; }
+    .toggle { grid-column: 2; grid-row: 1; }
+    .p-data, .p-result { grid-column: 1 / -1; }
+    .p-data::before { content: "Data: "; font-weight: 600; }
+  }
+
+  /* Experience */
+  .roles { display: grid; gap: 2rem 4rem; }
+  @media (min-width: 56rem) { .roles { grid-template-columns: 1fr 1fr; } }
+  .role h3 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+  .role .where { margin: 0.15rem 0 0.75rem; color: var(--muted); }
+  .role ul { margin: 0; padding-left: 1.1rem; max-width: var(--measure); }
+  .role li + li { margin-top: 0.35rem; }
+
+  /* Research and plan lists */
+  .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: var(--measure); }
+  .plain strong { font-weight: 650; }
+  .plan dl { margin: 0; display: grid; gap: 1.5rem 4rem; }
+  @media (min-width: 56rem) { .plan dl { grid-template-columns: 1fr 1fr; } }
+  .plan dt { font-weight: 650; }
+  .plan dd { margin: 0.25rem 0 0; }
+
+  footer { padding-block: 2.5rem 3.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.92rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toggle::before, .toggle::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <h1>Enzo Zhang</h1>
+  <p class="lede">I have worked on both sides of financial risk: credit analysis inside a bank and risk monitoring inside a fintech. I query the underlying data myself in SQL and Python.</p>
+  <ul class="links">
+    <li><a href="https://github.com/ENZOz0x0">GitHub</a></li>
+  </ul>
+</header>
+
+<main>
+  <section class="wrap" aria-labelledby="about">
+    <div class="about">
+      <div>
+        <h2 id="about">About</h2>
+        <p>I am an MA student in Quantitative Methods in the Social Sciences (QMSS) at Columbia University. Before the program I completed two internships: a data analytics internship at a fintech company and an internship in the credit risk department of a commercial bank.</p>
+        <p>I chose QMSS to add quantitative depth after these two internships. My goal is risk analytics in fintech and banking: fraud and risk analysis, credit risk analysis, and risk reporting for loan portfolios.</p>
+      </div>
+      <div class="toolkit">
+        <h2>Toolkit</h2>
+        <dl>
+          <div><dt>Credit and risk analysis</dt><dd>Financial statement spreading, credit memos, loan portfolio reporting on asset quality and concentration, fraud and credit rule review</dd></div>
+          <div><dt>SQL</dt><dd>Queries on user and transaction data; joins, CTEs and window functions in MySQL</dd></div>
+          <div><dt>Excel and dashboards</dt><dd>Loan portfolio reports in Excel, weekly KPI dashboards for a business team</dd></div>
+          <div><dt>Python</dt><dd>pandas, requests, BeautifulSoup, Playwright, regular expressions, pytest, uv, Git and GitHub</dd></div>
+          <div><dt>Statistics and research design</dt><dd>Regression analysis, observational study design</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <div class="roles">
+      <div class="role">
+        <h3>Data analytics intern</h3>
+        <p class="where">Fintech company</p>
+        <ul>
+          <li>Wrote SQL queries on user and transaction data.</li>
+          <li>Maintained weekly KPI dashboards used by the business team.</li>
+          <li>Supported the risk team's review of fraud and credit rules.</li>
+          <li>Checked figures for consistency when updating dashboards.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <h3>Credit risk intern</h3>
+        <p class="where">Credit risk department, commercial bank</p>
+        <ul>
+          <li>Spread corporate borrowers' financial statements.</li>
+          <li>Helped prepare Excel loan portfolio reports on asset quality and concentration.</li>
+          <li>Assisted in drafting credit memos, using borrower ratings as inputs.</li>
+          <li>Checked figures for consistency when updating portfolio reports.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="projects">
+    <h2 id="projects">Data projects</h2>
+    <p class="muted">From Modern Data Structures (QMSS G5072, Fall 2026). Select a row to see the question, the method, and the checks behind the result.</p>
+
+    <div class="table">
+      <div class="cols thead" aria-hidden="true">
+        <span>Project</span><span>Data</span><span>Result</span><span></span>
+      </div>
+
+      <details>
+        <summary class="cols">
+          <span class="p-name">National parks: visits versus online attention</span>
+          <span class="p-data">Wikipedia, Wikimedia Pageviews API, NPS news page</span>
+          <span class="p-result">Among the 15 most visited parks, visitor rank and Wikipedia page view rank correlate at <strong>0.56</strong> (Spearman).</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="detail">
+          <div>
+            <h3>Question</h3>
+            <p>Do the parks that most people visit also get the most attention online? Yellowstone leads in 2025 page views with about 960,000, while Great Smoky Mountains, the most visited park, ranks only 10th.</p>
+          </div>
+          <div>
+            <h3>Approach</h3>
+            <p>I read robots.txt for each site first, then wrote one cached download function with a named User-Agent, a delay between requests, and a retry when the server answers 429. The table of all 64 national parks comes from Wikipedia, monthly page views from the Wikimedia API, and the latest NPS news releases from a page that loads by JavaScript, which I rendered with Playwright.</p>
+          </div>
+          <div>
+            <h3>What I checked</h3>
+            <ul>
+              <li>A CSS selector found 63 parks instead of 64, because the newest park lacks one HTML attribute. I changed the selector.</li>
+              <li>A merge lost Wrangell St. Elias because of a non-breaking space in the name.</li>
+              <li>Footnote markers turned two founding dates into missing values.</li>
+              <li>The merge of the park table with its links is validated as one to one, and all 64 parks match.</li>
+            </ul>
+          </div>
+          <p class="tools">Python, requests, BeautifulSoup, pandas, Playwright, Parquet</p>
+        </div>
+      </details>
+
+      <details>
+        <summary class="cols">
+          <span class="p-name">Scottish witchcraft trials in SQL</span>
+          <span class="p-data">Survey of Scottish Witchcraft, MySQL database (3,219 accused, 3,211 trials)</span>
+          <span class="p-result">Confessions are recorded in <strong>42.3%</strong> of trials with a record of torture, against <strong>23.2%</strong> of the others.</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="detail">
+          <div>
+            <h3>Question</h3>
+            <p>Who was accused of witchcraft in early modern Scotland, how were the trials conducted, and where did the accusations cluster? 85.2% of the accused with a recorded sex were women, and Haddington had the most accused of both sexes.</p>
+          </div>
+          <div>
+            <h3>Approach</h3>
+            <p>I queried a remote MySQL server from Jupyter. The analysis uses aggregation, CASE WHEN categories, left joins across trial, confession and torture records, and common table expressions with window functions to rank the top counties for each sex.</p>
+          </div>
+          <div>
+            <h3>What I checked</h3>
+            <ul>
+              <li>Before trusting a join, I compared row counts: joining confessions added 185 rows because some trials have several confessions, so I counted distinct trials.</li>
+              <li>Both groups add up to the totals of the full table.</li>
+              <li>The torture result is an association in a small group of 52 trials, not proof that torture produced the confessions.</li>
+            </ul>
+          </div>
+          <p class="tools">SQL (MySQL 8), SQLAlchemy, jupysql, Jupyter</p>
+        </div>
+      </details>
+
+      <details>
+        <summary class="cols">
+          <span class="p-name">A client for the National Park Service API</span>
+          <span class="p-data">NPS Data API, 475 park units</span>
+          <span class="p-result">Only <strong>119</strong> of 475 park units list an entrance fee; the median first listed fee is $20.</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="detail">
+          <div>
+            <h3>Question</h3>
+            <p>What does the National Park System look like as a whole, beyond the 64 national parks? It includes monuments, historic sites and trails; 62 units cross state lines, and one trail runs through 16 states.</p>
+          </div>
+          <div>
+            <h3>Approach</h3>
+            <p>I wrote a paginated request loop, flattened the nested JSON with pandas, and wrapped the steps in a function and a small client class. The API key is read from an environment variable, so it never appears in the code or the repository.</p>
+          </div>
+          <div>
+            <h3>What I checked</h3>
+            <ul>
+              <li>The number of records equals the total the API reports, and each park code appears once.</li>
+              <li>A wrong key, a timeout and an unknown parameter each give a clear message instead of a crash.</li>
+            </ul>
+          </div>
+          <p class="tools">Python, requests, pandas, REST APIs, direnv</p>
+        </div>
+      </details>
+
+      <details>
+        <summary class="cols">
+          <span class="p-name">weather_ez2465, a tested Python package</span>
+          <span class="p-data">Weather station readings</span>
+          <span class="p-result">Published on TestPyPI with tests, type checks, documentation and continuous integration.</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="detail">
+          <div>
+            <h3>Question</h3>
+            <p>How do you turn a few analysis functions into code that other people can install and trust? The package converts temperatures, summarizes readings and cleans station data.</p>
+          </div>
+          <div>
+            <h3>Approach</h3>
+            <p>First I wrote a pytest suite for a weather station module: fixtures with sample readings, a mock in place of the network call, and a coverage report. Then I packaged the functions as weather_ez2465 with uv from a cookiecutter template, and added type checks with mypy, documentation with Sphinx, and a GitHub Actions workflow that runs the tests on every push.</p>
+          </div>
+          <div>
+            <h3>What I checked</h3>
+            <ul>
+              <li>In the testing work, the coverage report showed that the only untested lines were the live network request, which the tests replace on purpose.</li>
+              <li>The package installs from TestPyPI (version 0.1.1).</li>
+            </ul>
+          </div>
+          <p class="tools">Python, pytest, pytest-mock, mypy, uv, Sphinx, GitHub Actions. <a href="https://test.pypi.org/project/weather_ez2465/">Package on TestPyPI</a>, <a href="https://github.com/QMSS-G5072-2026/weather_zhang_enzo">source code</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary class="cols">
+          <span class="p-name">What drivers write in vehicle safety complaints</span>
+          <span class="p-data">10,000 NHTSA complaint narratives</span>
+          <span class="p-result">Extracted dashboard warnings, repair costs and speeds from free text; transmission and power steering warnings are the most common.</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="detail">
+          <div>
+            <h3>Question</h3>
+            <p>Complaint narratives are free text. Which warning messages, costs and speeds do owners report, and can they be pulled out reliably?</p>
+          </div>
+          <div>
+            <h3>Approach</h3>
+            <p>I wrote commented regular expressions for quoted dashboard messages, dollar amounts and speeds, and wrote down the assumptions each pattern makes.</p>
+          </div>
+          <div>
+            <h3>What I checked</h3>
+            <ul>
+              <li>The largest dollar amount, $3.4 million, is an owner typo ($1,700k for a control arm), and the next four are vehicle prices, not repair costs.</li>
+              <li>I read each speed above 100 mph to see whether the owner really wrote it.</li>
+            </ul>
+          </div>
+          <p class="tools">Python, regular expressions, pandas</p>
+        </div>
+      </details>
+
+      <details>
+        <summary class="cols">
+          <span class="p-name">High school binge drinking and state poverty</span>
+          <span class="p-data">CDC state estimates and state poverty rates, 2019 to 2023</span>
+          <span class="p-result">No clear link: the gap between high and low poverty states is under 0.4 points and changes direction between years.</span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="detail">
+          <div>
+            <h3>Question</h3>
+            <p>Do states with more poverty have more binge drinking among high school students?</p>
+          </div>
+          <div>
+            <h3>Approach</h3>
+            <p>I merged the two sources into one state and year table and compared states above and below each year's median poverty rate.</p>
+          </div>
+          <div>
+            <h3>What I checked</h3>
+            <ul>
+              <li>Before merging, I found and fixed three problems: a duplicated row, a symbol in place of a number, and a row with the wrong year.</li>
+              <li>The 2023 ranking covers only 30 of 51 jurisdictions; several large states have no estimate, so it is not a national top ten.</li>
+            </ul>
+          </div>
+          <p class="tools">Python, pandas</p>
+        </div>
+      </details>
+    </div>
+
+    <p class="muted" style="margin-top:1rem">Code for the course projects is in a private course repository and is available on request.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="research">
+    <h2 id="research">Research at QMSS</h2>
+    <ul class="plain">
+      <li><strong>Child age and women's wages.</strong> An individual research project using NLSY97, with regression analysis.</li>
+      <li><strong>Designing an observational study.</strong> A group project in research design.</li>
+    </ul>
+  </section>
+
+  <section class="wrap plan" aria-labelledby="next">
+    <h2 id="next">What I am building next</h2>
+    <p>The risk analytics roles I am aiming for ask for more domain depth, a few more tools, and public evidence of work. This is my plan for the current academic year.</p>
+    <dl>
+      <div><dt>Portfolio projects on GitHub</dt><dd>A fraud rule analysis on a public card fraud dataset, a default scorecard built with logistic regression on public loan data and documented with monitoring metrics (PSI, KS, Gini), and a loan portfolio dashboard.</dd></div>
+      <div><dt>Risk knowledge</dt><dd>Payments risk (ACH returns and float risk), credit risk frameworks (PD, LGD, EAD), model risk management under the Federal Reserve's SR 11-7 guidance, and FRM Part I.</dd></div>
+      <div><dt>Tools</dt><dd>Deeper Python, dbt, SAS, VBA, and Tableau or Qlik, each applied in one of the portfolio projects.</dd></div>
+      <div><dt>Experience</dt><dd>A summer internship in risk analytics or model validation.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Enzo Zhang. This page is a single HTML file hosted on GitHub Pages.</p>
+</footer>
+
+</body>
+</html>
